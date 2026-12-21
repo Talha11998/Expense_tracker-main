@@ -24,7 +24,7 @@ function Signup() {
     console.log("formData", formData);
     try {
       await axios.post(
-        "https://expense-tracker-main-o8jt.onrender.com/signingup",
+        "http://localhost:3000/user/signup",
         formData,
       );
 

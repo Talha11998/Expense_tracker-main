@@ -22,7 +22,7 @@ function Leaderboard() {
   const fetchLeaderboard = async () => {
     try {
       const res = await axios.get(
-        "https://expense-tracker-main-o8jt.onrender.com/premium/showleaderboard",
+        "http://localhost:3000/premium/showleaderboard",
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -39,7 +39,7 @@ function Leaderboard() {
   const fetchMonthlydata = async () => {
     try {
       const res = await axios.get(
-        "https://expense-tracker-main-o8jt.onrender.com/premium/fetchMonthlydata",
+        "http://localhost:3000/premium/fetchMonthlydata",
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -90,7 +90,7 @@ function Leaderboard() {
     const token = localStorage.getItem("token");
     try {
       await axios.post(
-        "https://expense-tracker-main-o8jt.onrender.com/premium/addIncome",
+        "http://localhost:3000/premium/addIncome",
         income,
         {
           headers: {
@@ -113,11 +113,11 @@ function Leaderboard() {
       let url = "";
 
       if (type === "daily") {
-        url = "https://expense-tracker-main-o8jt.onrender.com/reportdaily";
+        url = "http://localhost:3000/reportdaily";
       } else if (type === "monthly") {
-        url = "https://expense-tracker-main-o8jt.onrender.com/reportmonthly";
+        url = "http://localhost:3000/reportmonthly";
       } else if (type === "yearly") {
-        url = "https://expense-tracker-main-o8jt.onrender.com/reportyearly";
+        url = "http://localhost:3000/reportyearly";
       }
 
       const response = await axios.get(url, {

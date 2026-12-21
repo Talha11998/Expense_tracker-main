@@ -1,60 +1,49 @@
-const express=require('express');
-const app=express();
-const fs=require('fs');
-const path=require('path');
-const morgan=require('morgan');
-var cors = require('cors');
-require('dotenv').config();
+require("dotenv").config();
+const express = require("express");
+const app = express();
+const fs = require("fs");
+const path = require("path");
+const morgan = require("morgan");
+const cors = require("cors");
+const bodyParser = require("body-parser");
+const sequelize = require("./util/database");
+const Expense = require("./models/expense");
+const User = require("./models/user");
 
-const bodyParser=require('body-parser');
 app.use(bodyParser.json());
-app.use(bodyParser.urlencoded({extended:true}));
+app.use(bodyParser.urlencoded({ extended: true }));
 app.use(cors());
 
-const sequelize = require('./util/database');
-const Expense = require('./models/expenses');
-const Payment = require('./models/paymentModel');
-const User = require('./models/users');
+const authRoutes = require("./routes/authRoutes");
+const expenseRoutes = require("./routes/expenseRoutes");
+const paymentRoutes = require("./routes/paymentRoutes");
+const premiumFeatureRoutes = require("./routes/premiumFeatureRoutes");
+const passwordResetRoutes = require("./routes/passwordResetRoutes");
+const expenseReportRoutes = require("./routes/expenseReportRoutes");
 
-const login_Route=require('./routes/login');
-const expenseRoutes = require('./routes/expense')
-const signupRoute = require('./routes/signupbackend');
-const paymentroutes=require('./routes/paymentRoutes');
-const premiumcontrollerroute=require('./routes/ispremium');
-const premiumfeatureRoute=require('./routes/premiumfeature');
-const forgotpasswordRoute=require('./routes/forgotpassword');
-const expensereportroute=require('./routes/expense_report');
-const downloadRoute=require('./routes/download');
-const expensereport=require('./routes/expense_report');
+app.use(passwordResetRoutes);
+app.use(authRoutes);
+app.use(expenseRoutes);
+app.use(paymentRoutes);
+app.use(premiumFeatureRoutes);
+app.use(expenseReportRoutes);
 
-app.use('/password',forgotpasswordRoute);
-
-app.use(login_Route);
-app.use('/expense', expenseRoutes);
-app.use(signupRoute);
-app.use(paymentroutes);
-app.use(premiumcontrollerroute);
-app.use(premiumfeatureRoute);
-app.use(downloadRoute);
-app.use(expensereport);
-
-const accessLogStream = fs.createWriteStream((path.join___dirname,'access.log'), { flags:'a'});
-app.use(morgan('combined',{stream: accessLogStream}));
-
+const accessLogStream = fs.createWriteStream(
+  (path.join___dirname, "access.log"),
+  { flags: "a" },
+);
+app.use(morgan("combined", { stream: accessLogStream }));
 
 User.hasMany(Expense);
 Expense.belongsTo(User);
 
-// User.hasMany(Payment);
-// Payment.belongsTo(User);
-
 sequelize
-.sync({ alter: true })
-.then(result => {
-    app.listen(process.env.PORT || 3000,()=>{
-        console.log("Server is running successfully")
+  .sync({ alter: true })
+  .then((result) => {
+    app.listen(process.env.PORT || 3000, () => {
+      console.log("Server is running successfully");
     });
-})
-.catch(err => {
-    console.log("errorhere",err);
-});
+  })
+  .catch((err) => {
+    console.log("errorhere", err);
+  });

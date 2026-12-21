@@ -1,23 +1,30 @@
 import { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import { useParams,useNavigate } from "react-router-dom";
 import axios from "axios";
 
 function PaymentStatus() {
   const { orderId } = useParams();
   const [status, setStatus] = useState("loading");
+  const navigate=useNavigate();
   // loading | success | failed
 
   useEffect(() => {
     const verifyPayment = async () => {
       try {
+        const token=localStorage.getItem("token");
         const res = await axios.get(
-          `https://expense-tracker-main-o8jt.onrender.com/payment-status/${orderId}`,
+          `http://localhost:3000/payment-status/${orderId}`,{
+          headers:{
+            authorization:`Bearer ${token}`,
+          }}
         );
         console.log("res.data", res.data);
         if (res.data.data === "Success") {
           setStatus("success");
+          navigate('/expensetracker');
         } else {
           setStatus("failed");
+          navigate('/expensetracker');
         }
       } catch (err) {
         setStatus("failed");
@@ -32,8 +39,8 @@ function PaymentStatus() {
   return (
     <div style={{ textAlign: "center", marginTop: "50px" }}>
       {status === "loading" && <h2>Verifying payment...</h2>}
-      {status === "success" && <h2>✅ Payment Successful</h2>}
-      {status === "failed" && <h2>❌ Payment Failed</h2>}
+      {status === "success" && <h2>Payment Successful</h2>}
+      {status === "failed" && <h2>Payment Failed</h2>}
     </div>
   );
 }

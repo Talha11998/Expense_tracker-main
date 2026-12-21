@@ -26,7 +26,7 @@ function ExpenseTracker() {
 
     try {
       await axios.post(
-        "https://expense-tracker-main-o8jt.onrender.com/expense/addexpense",
+        "http://localhost:3000/expense/addexpense",
         expense,
         {
           headers: {
@@ -57,7 +57,7 @@ function ExpenseTracker() {
       try {
         const token = localStorage.getItem("token");
         const response = await axios.get(
-          "https://expense-tracker-main-o8jt.onrender.com/ispremium",
+          "http://localhost:3000/ispremium",
           {
             headers: {
               Authorization: `Bearer ${token}`,
@@ -79,7 +79,7 @@ function ExpenseTracker() {
   const fetchExpenses = async () => {
     try {
       const response = await axios.get(
-        `https://expense-tracker-main-o8jt.onrender.com/expense/getexpenses?page=${page}&limit=${limit}`,
+        `http://localhost:3000/expense/getexpense?page=${page}&limit=${limit}`,
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -123,7 +123,6 @@ function ExpenseTracker() {
     <div className="expense-wrapper">
       <div className="expense-card">
         <h1>Expense Tracker</h1>
-        <p className="subtitle">Track your daily expenses easily</p>
         {isPremiumUser && (<Link to="/premium" className="payment-link">
           Go To Premium Page
         </Link>)}
@@ -175,7 +174,7 @@ function ExpenseTracker() {
         </form>
         {/* ---------------- LIMIT SELECT ---------------- */}
         <div className="info-box">
-          <p>Premium Status: {isPremiumUser ? "Active ✅" : "Not Active ❌"}</p>
+          <p>Premium Status: {isPremiumUser ? "Active" : "Not Active"}</p>
 
           <label>Items per page:</label>
           <select

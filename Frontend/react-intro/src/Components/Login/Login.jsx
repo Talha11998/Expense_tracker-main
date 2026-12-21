@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import axios from "axios";
 import "./Login.css";
 
@@ -26,7 +26,7 @@ const Login = () => {
     console.log(loginData);
     try {
       const response = await axios.post(
-        "https://expense-tracker-main-o8jt.onrender.com/user/login",
+        "http://localhost:3000/user/login",
         loginData,
       );
 
@@ -34,7 +34,7 @@ const Login = () => {
 
       localStorage.setItem("token", response.data.token);
 
-      window.location.href = "/expenseTracker";
+      window.location.href = "/expensetracker";
     } catch (err) {
       console.log(err);
 
@@ -48,7 +48,7 @@ const Login = () => {
 
     try {
       const response = await axios.post(
-        "https://expense-tracker-main-o8jt.onrender.com/password/forgotpassword",
+        "http://localhost:3000/password/forgotpassword",
         {
           email: forgotEmail,
         },

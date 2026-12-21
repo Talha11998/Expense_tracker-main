@@ -1,4 +1,3 @@
-import React from "react";
 import axios from "axios";
 import "./CashfreePayment.css";
 
@@ -17,7 +16,7 @@ function CashfreePayment() {
       const token = localStorage.getItem("token");
 
       const response = await axios.post(
-        "https://expense-tracker-main-o8jt.onrender.com/pay", // request body (empty if not needed)
+        "http://localhost:3000/pay", // request body (empty if not needed)
         {
           headers: {
             Authorization: `Bearer ${token}`,
