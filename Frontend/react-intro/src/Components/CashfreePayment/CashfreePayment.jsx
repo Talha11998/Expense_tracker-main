@@ -16,7 +16,7 @@ function CashfreePayment() {
       const token = localStorage.getItem("token");
 
       const response = await axios.post(
-        "http://localhost:3000/pay", // request body (empty if not needed)
+        "https://expense-tracker-main-ovow.vercel.app//pay", // request body (empty if not needed)
         {
           headers: {
             Authorization: `Bearer ${token}`,

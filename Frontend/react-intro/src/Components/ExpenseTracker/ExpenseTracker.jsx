@@ -26,7 +26,7 @@
 
 //     try {
 //       await axios.post(
-//         "http://localhost:3000/expense/addexpense",
+//         "https://expense-tracker-main-ovow.vercel.app//expense/addexpense",
 //         expense,
 //         {
 //           headers: {
@@ -57,7 +57,7 @@
 //       try {
 //         const token = localStorage.getItem("token");
 //         const response = await axios.get(
-//           "http://localhost:3000/ispremium",
+//           "https://expense-tracker-main-ovow.vercel.app//ispremium",
 //           {
 //             headers: {
 //               Authorization: `Bearer ${token}`,
@@ -79,7 +79,7 @@
 //   const fetchExpenses = async () => {
 //     try {
 //       const response = await axios.get(
-//         `http://localhost:3000/expense/getexpense?page=${page}&limit=${limit}`,
+//         `https://expense-tracker-main-ovow.vercel.app//expense/getexpense?page=${page}&limit=${limit}`,
 //         {
 //           headers: {
 //             Authorization: `Bearer ${token}`,
@@ -247,7 +247,7 @@ function ExpenseTracker() {
   const [isPremiumUser, setIsPremiumUser] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
-  const [submitting,setSubmitting] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
   // FETCH EXPENSES
   const fetchExpenses = async () => {
     try {
@@ -255,12 +255,12 @@ function ExpenseTracker() {
       setError("");
 
       const response = await axios.get(
-        `http://localhost:3000/expense/getexpense?page=${page}&limit=${limit}`,
+        `https://expense-tracker-main-ovow.vercel.app//expense/getexpense?page=${page}&limit=${limit}`,
         {
           headers: {
             Authorization: `Bearer ${token}`,
           },
-        }
+        },
       );
 
       setExpenses(response.data.expenses || []);
@@ -278,12 +278,12 @@ function ExpenseTracker() {
     const fetchPremiumStatus = async () => {
       try {
         const response = await axios.get(
-          "http://localhost:3000/ispremium",
+          "https://expense-tracker-main-ovow.vercel.app//ispremium",
           {
             headers: {
               Authorization: `Bearer ${token}`,
             },
-          }
+          },
         );
 
         setIsPremiumUser(response.data.a);
@@ -308,50 +308,46 @@ function ExpenseTracker() {
     });
   };
 
-  
-  
   // ADD EXPENSE
-const addNewExpense = async (e) => {
-  e.preventDefault();
+  const addNewExpense = async (e) => {
+    e.preventDefault();
 
-  try {
-    setSubmitting(true);
-    console.log("expense",expense);
-    const response = await axios.post(
-      "http://localhost:3000/expense/addexpense",
-      expense,
-      {
-        headers: {
-          Authorization: `Bearer ${token}`,
+    try {
+      setSubmitting(true);
+      console.log("expense", expense);
+      const response = await axios.post(
+        "https://expense-tracker-main-ovow.vercel.app//expense/addexpense",
+        expense,
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
         },
-      }
-    );
-    console.log("response",response);
-    if (response.data.success) {
-      alert("Expense added successfully!");
+      );
+      console.log("response", response);
+      if (response.data.success) {
+        alert("Expense added successfully!");
 
-      setExpense({
-        expenseamount: "",
-        description: "",
-        category: "food",
-        note: "",
-      });
+        setExpense({
+          expenseamount: "",
+          description: "",
+          category: "food",
+          note: "",
+        });
 
-      if (page === 1) {
-        await fetchExpenses();
-      } else {
-        setPage(1);
+        if (page === 1) {
+          await fetchExpenses();
+        } else {
+          setPage(1);
+        }
       }
+    } catch (err) {
+      console.log(err);
+      alert(err.response?.data?.message || "Failed to add expense");
+    } finally {
+      setSubmitting(false);
     }
-
-  } catch (err) {
-    console.log(err);
-    alert(err.response?.data?.message || "Failed to add expense");
-
-  } finally {
-    setSubmitting(false);
-  }
-};
+  };
 
   // PREMIUM PAYMENT
   const buyPremiumHandler = () => {
@@ -367,7 +363,7 @@ const addNewExpense = async (e) => {
   // CALCULATE CURRENT PAGE TOTAL
   const pageTotal = expenses.reduce(
     (total, exp) => total + Number(exp.expenseamount || 0),
-    0
+    0,
   );
 
   const formatAmount = (amount) =>
@@ -390,10 +386,8 @@ const addNewExpense = async (e) => {
 
   return (
     <div className="dashboard-layout">
-
       {/* SIDEBAR */}
       <aside className="sidebar">
-
         <div className="sidebar-brand">
           <div className="sidebar-logo">◈</div>
           <h2>
@@ -433,21 +427,17 @@ const addNewExpense = async (e) => {
           </p>
 
           {!isPremiumUser && (
-            <button onClick={buyPremiumHandler}>
-              Upgrade Now →
-            </button>
+            <button onClick={buyPremiumHandler}>Upgrade Now →</button>
           )}
         </div>
 
         <button className="sidebar-logout" onClick={handleLogout}>
           <span>↪</span> Logout
         </button>
-
       </aside>
 
       {/* MAIN CONTENT */}
       <main className="dashboard-main">
-
         {/* TOPBAR */}
         <header className="dashboard-header">
           <div>
@@ -467,15 +457,13 @@ const addNewExpense = async (e) => {
         {/* WELCOME */}
         <section className="welcome-banner" id="overview">
           <div>
-            <span className="welcome-tag">
-              YOUR PERSONAL FINANCE MANAGER
-            </span>
+            <span className="welcome-tag">YOUR PERSONAL FINANCE MANAGER</span>
 
             <h2>Manage your money smarter.</h2>
 
             <p>
-              Track your spending, manage expenses and stay
-              in control of your financial goals.
+              Track your spending, manage expenses and stay in control of your
+              financial goals.
             </p>
           </div>
 
@@ -484,7 +472,6 @@ const addNewExpense = async (e) => {
 
         {/* STATISTICS */}
         <section className="stats-grid">
-
           <div className="stat-card">
             <div className="stat-icon purple">₹</div>
             <div className="stat-details">
@@ -518,16 +505,16 @@ const addNewExpense = async (e) => {
             <div className="stat-icon orange">▤</div>
             <div className="stat-details">
               <p>Current Page</p>
-              <h2>{page} / {totalPages}</h2>
+              <h2>
+                {page} / {totalPages}
+              </h2>
               <span>Expense pagination</span>
             </div>
           </div>
-
         </section>
 
         {/* ADD EXPENSE */}
         <section className="content-panel" id="add-expense">
-
           <div className="panel-heading">
             <div>
               <h2>Add New Expense</h2>
@@ -538,7 +525,6 @@ const addNewExpense = async (e) => {
           </div>
 
           <form onSubmit={addNewExpense} className="expense-form">
-
             <div className="form-field">
               <label>Expense Amount (₹)</label>
               <input
@@ -592,16 +578,14 @@ const addNewExpense = async (e) => {
 
             <div className="form-submit">
               <button type="submit" disabled={submitting}>
-  {submitting ? "Adding..." : "+ Add Expense"}
-</button>
+                {submitting ? "Adding..." : "+ Add Expense"}
+              </button>
             </div>
-
           </form>
         </section>
 
         {/* TRANSACTIONS */}
         <section className="content-panel transaction-panel" id="transactions">
-
           <div className="panel-heading">
             <div>
               <h2>Recent Transactions</h2>
@@ -629,7 +613,6 @@ const addNewExpense = async (e) => {
 
           <div className="table-container">
             <table className="expense-table">
-
               <thead>
                 <tr>
                   <th>DESCRIPTION</th>
@@ -665,14 +648,14 @@ const addNewExpense = async (e) => {
                       </td>
 
                       <td>
-                        <span className={`category-badge ${exp.category?.toLowerCase()}`}>
+                        <span
+                          className={`category-badge ${exp.category?.toLowerCase()}`}
+                        >
                           {exp.category}
                         </span>
                       </td>
 
-                      <td className="note-cell">
-                        {exp.note || "—"}
-                      </td>
+                      <td className="note-cell">{exp.note || "—"}</td>
 
                       <td className="amount-cell">
                         {formatAmount(Number(exp.expenseamount))}
@@ -681,22 +664,17 @@ const addNewExpense = async (e) => {
                   ))
                 )}
               </tbody>
-
             </table>
           </div>
 
           {/* PAGINATION */}
           <div className="pagination-container">
-
             <p>
               Page <strong>{page}</strong> of <strong>{totalPages}</strong>
             </p>
 
             <div className="pagination">
-              <button
-                disabled={page <= 1}
-                onClick={() => setPage(page - 1)}
-              >
+              <button disabled={page <= 1} onClick={() => setPage(page - 1)}>
                 ←
               </button>
 
@@ -717,15 +695,12 @@ const addNewExpense = async (e) => {
                 →
               </button>
             </div>
-
           </div>
-
         </section>
 
         <footer className="dashboard-footer">
           © 2026 ExpenseTracker. Manage your money wisely.
         </footer>
-
       </main>
     </div>
   );

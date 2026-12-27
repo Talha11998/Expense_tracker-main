@@ -29,18 +29,17 @@ function Signup() {
 
     try {
       await axios.post(
-        "http://localhost:3000/user/signup",
-        formData
+        "https://expense-tracker-main-ovow.vercel.app//user/signup",
+        formData,
       );
 
       alert("Signup successful!");
       navigate("/login");
-
     } catch (err) {
       console.log(err);
 
       setMessage(
-        err.response?.data?.message || "Signup failed. Please try again."
+        err.response?.data?.message || "Signup failed. Please try again.",
       );
     } finally {
       setLoading(false);
@@ -49,11 +48,9 @@ function Signup() {
 
   return (
     <div className="signup-page">
-
       {/* Left Hero Section */}
       <div className="signup-hero">
         <div className="signup-hero-overlay">
-
           <div className="signup-brand">
             <span className="signup-brand-icon">◈</span>
             <span>
@@ -69,8 +66,8 @@ function Signup() {
             </h1>
 
             <p>
-              Take charge of your money, understand your
-              spending habits and create a better financial future.
+              Take charge of your money, understand your spending habits and
+              create a better financial future.
             </p>
 
             <div className="signup-features">
@@ -103,15 +100,12 @@ function Signup() {
           <div className="signup-footer">
             Your Money. Your Goals. Your Future.
           </div>
-
         </div>
       </div>
 
       {/* Right Signup Section */}
       <div className="signup-section">
-
         <div className="signup-card">
-
           <div className="signup-logo">◈</div>
 
           <h2>Create Account</h2>
@@ -120,14 +114,9 @@ function Signup() {
             Join us and start managing your finances smarter.
           </p>
 
-          {message && (
-            <div className="signup-message">
-              {message}
-            </div>
-          )}
+          {message && <div className="signup-message">{message}</div>}
 
           <form onSubmit={handleSubmit}>
-
             <div className="signup-input-group">
               <label>Full Name</label>
               <input
@@ -172,7 +161,6 @@ function Signup() {
             >
               {loading ? "Creating Account..." : "Create Account →"}
             </button>
-
           </form>
 
           <div className="signup-login-text">
@@ -183,11 +171,8 @@ function Signup() {
           <div className="signup-security">
             🔒 Your financial journey starts securely.
           </div>
-
         </div>
-
       </div>
-
     </div>
   );
 }

@@ -24,8 +24,8 @@ const Login = () => {
 
     try {
       const response = await axios.post(
-        "http://localhost:3000/user/login",
-        loginData
+        "https://expense-tracker-main-ovow.vercel.app//user/login",
+        loginData,
       );
 
       alert(response.data.message);
@@ -34,9 +34,7 @@ const Login = () => {
 
       window.location.href = "/expensetracker";
     } catch (err) {
-      setMessage(
-        err.response?.data?.message || "Login failed"
-      );
+      setMessage(err.response?.data?.message || "Login failed");
     }
   };
 
@@ -45,8 +43,8 @@ const Login = () => {
 
     try {
       const response = await axios.post(
-        "http://localhost:3000/password/forgotpassword",
-        { email: forgotEmail }
+        "https://expense-tracker-main-ovow.vercel.app//password/forgotpassword",
+        { email: forgotEmail },
       );
 
       if (response.status === 202) {
@@ -60,13 +58,14 @@ const Login = () => {
 
   return (
     <div className="login-page">
-
       {/* Left Hero Section */}
       <div className="login-hero">
         <div className="hero-overlay">
           <div className="brand">
             <span className="brand-icon">◈</span>
-            <span>Expense<span>Tracker</span></span>
+            <span>
+              Expense<span>Tracker</span>
+            </span>
           </div>
 
           <div className="hero-content">
@@ -77,8 +76,8 @@ const Login = () => {
             </h1>
 
             <p>
-              Track your expenses, manage your budget
-              and build a financially secure future.
+              Track your expenses, manage your budget and build a financially
+              secure future.
             </p>
 
             <div className="hero-features">
@@ -88,21 +87,16 @@ const Login = () => {
             </div>
           </div>
 
-          <div className="hero-footer">
-            Smart Money Management Starts Here.
-          </div>
+          <div className="hero-footer">Smart Money Management Starts Here.</div>
         </div>
       </div>
 
       {/* Right Login Section */}
       <div className="login-section">
         <div className="login-card">
-
           <div className="login-logo">◈</div>
 
-          <h2>
-            {showForgotForm ? "Reset Password" : "Welcome Back"}
-          </h2>
+          <h2>{showForgotForm ? "Reset Password" : "Welcome Back"}</h2>
 
           <p className="login-subtitle">
             {showForgotForm
@@ -110,16 +104,11 @@ const Login = () => {
               : "Login to access your expense dashboard."}
           </p>
 
-          {message && (
-            <div className="login-message">
-              {message}
-            </div>
-          )}
+          {message && <div className="login-message">{message}</div>}
 
           {!showForgotForm ? (
             <>
               <form onSubmit={login}>
-
                 <div className="input-group">
                   <label>Email Address</label>
                   <input
@@ -159,7 +148,6 @@ const Login = () => {
                 <button type="submit" className="login-btn">
                   Login to Dashboard →
                 </button>
-
               </form>
 
               <div className="signup-text">
@@ -169,7 +157,6 @@ const Login = () => {
             </>
           ) : (
             <form onSubmit={forgotPassword}>
-
               <div className="input-group">
                 <label>Email Address</label>
                 <input
@@ -195,17 +182,14 @@ const Login = () => {
               >
                 ← Back to Login
               </button>
-
             </form>
           )}
 
           <div className="security-text">
             🔒 Secure & Private Financial Management
           </div>
-
         </div>
       </div>
-
     </div>
   );
 };

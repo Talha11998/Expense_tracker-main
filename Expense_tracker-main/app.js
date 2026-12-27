@@ -27,14 +27,6 @@ const premiumFeatureRoutes = require("./routes/premiumFeatureRoutes");
 const passwordResetRoutes = require("./routes/passwordResetRoutes");
 const expenseReportRoutes = require("./routes/expenseReportRoutes");
 
-
-app.use("/test-response", (req, res) => {
-  return res.status(200).json({
-    success: true,
-    message: "Express response working"
-  });
-});
-
 const accessLogStream = fs.createWriteStream(
   path.join(__dirname, "access.log"),
   { flags: "a" }

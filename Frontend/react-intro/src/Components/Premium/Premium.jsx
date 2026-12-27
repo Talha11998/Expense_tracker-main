@@ -37,12 +37,12 @@ function Leaderboard() {
       setLoading(true);
 
       const res = await axios.get(
-        "http://localhost:3000/premium/showleaderboard",
+        "https://expense-tracker-main-ovow.vercel.app//premium/showleaderboard",
         {
           headers: {
             Authorization: `Bearer ${token}`,
           },
-        }
+        },
       );
 
       setUsers(res.data);
@@ -58,12 +58,12 @@ function Leaderboard() {
   const fetchMonthlydata = async () => {
     try {
       const res = await axios.get(
-        "http://localhost:3000/premium/fetchMonthlydata",
+        "https://expense-tracker-main-ovow.vercel.app//premium/fetchMonthlydata",
         {
           headers: {
             Authorization: `Bearer ${token}`,
           },
-        }
+        },
       );
 
       const today = new Date();
@@ -76,9 +76,7 @@ function Leaderboard() {
       for (let day = 1; day <= daysInMonth; day++) {
         const date = `${year}-${String(month + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
 
-        const expense = res.data.find(
-          (item) => item.date === date
-        );
+        const expense = res.data.find((item) => item.date === date);
 
         formattedData.push({
           date: day,
@@ -104,7 +102,7 @@ function Leaderboard() {
 
     try {
       await axios.post(
-        "http://localhost:3000/premium/addIncome",
+        "https://expense-tracker-main-ovow.vercel.app//premium/addIncome",
         {
           income: Number(income),
         },
@@ -112,7 +110,7 @@ function Leaderboard() {
           headers: {
             Authorization: `Bearer ${token}`,
           },
-        }
+        },
       );
 
       alert("Income added successfully!");
@@ -131,11 +129,11 @@ function Leaderboard() {
       let url = "";
 
       if (type === "daily") {
-        url = "http://localhost:3000/reportdaily";
+        url = "https://expense-tracker-main-ovow.vercel.app//reportdaily";
       } else if (type === "monthly") {
-        url = "http://localhost:3000/reportmonthly";
+        url = "https://expense-tracker-main-ovow.vercel.app//reportmonthly";
       } else if (type === "yearly") {
-        url = "http://localhost:3000/reportyearly";
+        url = "https://expense-tracker-main-ovow.vercel.app//reportyearly";
       }
 
       const response = await axios.get(url, {
@@ -144,10 +142,9 @@ function Leaderboard() {
         },
       });
 
-      const file = new Blob(
-        [JSON.stringify(response.data, null, 2)],
-        { type: "application/json" }
-      );
+      const file = new Blob([JSON.stringify(response.data, null, 2)], {
+        type: "application/json",
+      });
 
       const fileURL = URL.createObjectURL(file);
       const a = document.createElement("a");
@@ -169,28 +166,19 @@ function Leaderboard() {
 
   // LEADERBOARD TOTAL
   const totalLeaderboardExpense = users.reduce(
-    (total, user) =>
-      total + Number(user.totalExpenses || 0),
-    0
+    (total, user) => total + Number(user.totalExpenses || 0),
+    0,
   );
 
   // CURRENT MONTH EXPENSE
-  const monthlyTotal = data.reduce(
-    (total, item) => total + item.value,
-    0
-  );
+  const monthlyTotal = data.reduce((total, item) => total + item.value, 0);
 
-  const highestExpense = Math.max(
-    ...data.map((item) => item.value),
-    0
-  );
+  const highestExpense = Math.max(...data.map((item) => item.value), 0);
 
   return (
     <div className="premium-dashboard">
-
       {/* SIDEBAR */}
       <aside className="premium-sidebar">
-
         <div className="premium-brand">
           <div className="premium-brand-icon">◈</div>
           <h2>
@@ -226,16 +214,14 @@ function Leaderboard() {
 
         <button
           className="premium-back-button"
-          onClick={() => window.location.href = "/expensetracker"}
+          onClick={() => (window.location.href = "/expensetracker")}
         >
           ← Back to Dashboard
         </button>
-
       </aside>
 
       {/* MAIN CONTENT */}
       <main className="premium-main">
-
         {/* HEADER */}
         <header className="premium-header">
           <div>
@@ -251,11 +237,7 @@ function Leaderboard() {
           </div>
         </header>
 
-        {message && (
-          <div className="premium-message">
-            {message}
-          </div>
-        )}
+        {message && <div className="premium-message">{message}</div>}
 
         {/* WELCOME BANNER */}
         <section className="premium-welcome">
@@ -267,8 +249,8 @@ function Leaderboard() {
             <h2>Your financial journey, upgraded.</h2>
 
             <p>
-              Analyze your spending, compare expenses
-              and make smarter financial decisions.
+              Analyze your spending, compare expenses and make smarter financial
+              decisions.
             </p>
           </div>
 
@@ -277,7 +259,6 @@ function Leaderboard() {
 
         {/* STATISTICS */}
         <section className="premium-stats">
-
           <div className="premium-stat-card">
             <div className="premium-stat-icon purple-icon">🏆</div>
             <div>
@@ -313,26 +294,21 @@ function Leaderboard() {
               <span>Current month</span>
             </div>
           </div>
-
         </section>
 
         {/* LEADERBOARD */}
         <section className="premium-panel" id="leaderboard">
-
           <div className="premium-panel-heading">
             <div>
               <h2>🏆 Expense Leaderboard</h2>
               <p>Compare spending across users.</p>
             </div>
 
-            <span className="premium-panel-badge">
-              TOP PERFORMERS
-            </span>
+            <span className="premium-panel-badge">TOP PERFORMERS</span>
           </div>
 
           <div className="premium-table-wrapper">
             <table className="premium-table">
-
               <thead>
                 <tr>
                   <th>RANK</th>
@@ -360,9 +336,13 @@ function Leaderboard() {
                     <tr key={user.id || index}>
                       <td>
                         <span className={`rank-badge rank-${index + 1}`}>
-                          {index === 0 ? "🥇" :
-                           index === 1 ? "🥈" :
-                           index === 2 ? "🥉" : index + 1}
+                          {index === 0
+                            ? "🥇"
+                            : index === 1
+                              ? "🥈"
+                              : index === 2
+                                ? "🥉"
+                                : index + 1}
                         </span>
                       </td>
 
@@ -379,15 +359,12 @@ function Leaderboard() {
                   ))
                 )}
               </tbody>
-
             </table>
           </div>
-
         </section>
 
         {/* MONTHLY ANALYTICS */}
         <section className="premium-panel" id="analytics">
-
           <div className="premium-panel-heading">
             <div>
               <h2>Monthly Expense Analytics</h2>
@@ -400,9 +377,7 @@ function Leaderboard() {
               </p>
             </div>
 
-            <span className="analytics-label">
-              DAILY ANALYSIS
-            </span>
+            <span className="analytics-label">DAILY ANALYSIS</span>
           </div>
 
           <div className="premium-chart-container">
@@ -444,10 +419,7 @@ function Leaderboard() {
                 />
 
                 <Tooltip
-                  formatter={(value) => [
-                    formatAmount(value),
-                    "Expense",
-                  ]}
+                  formatter={(value) => [formatAmount(value), "Expense"]}
                   labelFormatter={(label) => `Day ${label}`}
                   contentStyle={{
                     borderRadius: "10px",
@@ -464,25 +436,20 @@ function Leaderboard() {
                   <LabelList
                     dataKey="value"
                     position="top"
-                    formatter={(value) =>
-                      value > 0 ? `₹${value}` : ""
-                    }
+                    formatter={(value) => (value > 0 ? `₹${value}` : "")}
                     style={{
                       fontSize: 9,
                       fill: "#53647c",
                     }}
                   />
                 </Bar>
-
               </BarChart>
             </ResponsiveContainer>
           </div>
-
         </section>
 
         {/* REPORTS */}
         <section className="premium-panel" id="reports">
-
           <div className="premium-panel-heading">
             <div>
               <h2>Download Financial Reports</h2>
@@ -493,7 +460,6 @@ function Leaderboard() {
           </div>
 
           <div className="report-grid">
-
             <div className="report-card">
               <div className="report-card-icon daily-icon">📅</div>
               <h3>Daily Report</h3>
@@ -538,14 +504,11 @@ function Leaderboard() {
                   : "Download Report ↓"}
               </button>
             </div>
-
           </div>
-
         </section>
 
         {/* INCOME MANAGEMENT */}
         <section className="premium-panel income-panel" id="income">
-
           <div className="premium-panel-heading">
             <div>
               <h2>Monthly Income Management</h2>
@@ -556,7 +519,6 @@ function Leaderboard() {
           </div>
 
           <form onSubmit={handleSubmit} className="premium-income-form">
-
             <div className="income-input-group">
               <label>Net Monthly Income (₹)</label>
 
@@ -571,18 +533,13 @@ function Leaderboard() {
               />
             </div>
 
-            <button type="submit">
-              Save Income →
-            </button>
-
+            <button type="submit">Save Income →</button>
           </form>
-
         </section>
 
         <footer className="premium-footer">
           © 2026 ExpenseTracker. Premium Financial Management.
         </footer>
-
       </main>
     </div>
   );
