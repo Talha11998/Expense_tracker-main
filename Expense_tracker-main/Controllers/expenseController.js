@@ -19,53 +19,86 @@ exports.downloadExpense = async (req, res) => {
     res.status(200).json({ fileURL, success: true });
   } catch (err) {
     console.log(err);
-    res.status(500).json({ fileURL: "", success: false, err: err });
+    res.status(500).json({ fileURL: "", success: false, err: err })
   }
 };
+
+
 exports.addExpense = async (req, res) => {
-  const t = await sequelize.transaction();
+  let t;
+
   try {
     const { expenseamount, description, category, note } = req.body;
+
+    // Validate before starting transaction
     if (
-      expenseamount == undefined ||
-      expenseamount.length === 0 ||
-      description == undefined ||
-      description.length === 0 ||
-      category == undefined ||
-      category.length === 0 ||
-      note == undefined ||
-      note.length === 0
+      expenseamount === undefined ||
+      expenseamount === "" ||
+      description === undefined ||
+      description.trim() === "" ||
+      category === undefined ||
+      category === ""
     ) {
-      return res
-        .status(400)
-        .json({ success: false, message: "Parameters missing" });
+      return res.status(400).json({
+        success: false,
+        message: "Parameters missing",
+      });
     }
+
+    // Start transaction
+    t = await sequelize.transaction();
+
+    // Create expense
     await Expense.create(
       {
         expenseamount,
         description,
         category,
-        note,
-        userId: req.user.dataValues.id,
+        note: note || "",
+        userId: req.user.id,
       },
-      { transaction: t },
+      { transaction: t }
     );
-    const totalExpense = Number(req.user.totalExpenses) + Number(expenseamount);
+
+    // Update user's total expenses
+    const totalExpense =
+      Number(req.user.totalExpenses || 0) + Number(expenseamount);
+
     await User.update(
       {
         totalExpenses: totalExpense,
       },
       {
-        where: { id: req.user.dataValues.id },
+        where: { id: req.user.id },
         transaction: t,
-      },
+      }
     );
+
+    // Commit transaction
     await t.commit();
+
+    return res.status(201).json({
+      "success": true,
+      "message": "Expense added successfully",
+    });
+
   } catch (error) {
-    await t.rollback();
-    return res.status(500).json({ success: false, error: error });
+
+    // Rollback only if transaction exists and is unfinished
+    if (t && !t.finished) {
+      await t.rollback();
+    }
+
+    console.error("Add Expense Error:", error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Failed to add expense",
+      error: error.message,
+    });
   }
 };
+
 
 exports.getExpense = async (req, res) => {
   try {

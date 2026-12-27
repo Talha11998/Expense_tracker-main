@@ -1,4 +1,4 @@
-const Expense = require("../models/expenses");
+const Expense = require("../models/expense");
 const User = require("../models/user");
 const cron = require("node-cron");
 const sendEmail = require("../utils/sendEmail");

@@ -21,11 +21,14 @@ function PaymentStatus() {
         console.log("res.data", res.data);
         if (res.data.data === "Success") {
           setStatus("success");
-          navigate('/expensetracker');
+          
         } else {
           setStatus("failed");
-          navigate('/expensetracker');
+          
         }
+        setTimeout(()=>{
+          navigate('/expensetracker');
+        },1500);
       } catch (err) {
         setStatus("failed");
       }

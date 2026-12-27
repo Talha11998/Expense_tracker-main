@@ -4,7 +4,7 @@ const User = require("../models/user");
 const authenticate = async (req, res, next) => {
   try {
     let token;
-
+    
     // From Authorization header
     const authHeader = req.headers.authorization;
     if (authHeader?.startsWith("Bearer ")) {
@@ -29,7 +29,7 @@ const authenticate = async (req, res, next) => {
         .status(404)
         .json({ success: false, message: "User not found" });
     }
-
+    console.log(">>>>AuthenticatedUser",req.user);
     req.user = user;
     next();
   } catch (err) {

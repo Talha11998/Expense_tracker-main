@@ -1,5 +1,5 @@
-const User = require("../models/users");
-const Expense = require("../models/expenses");
+const User = require("../models/user");
+const Expense = require("../models/expense");
 const Sequelize = require("sequelize");
 
 exports.getUserLeaderBoard = async (req, res) => {

@@ -1,5 +1,5 @@
 const express = require("express");
-const resetPasswordController = require("../controllers/resetpassword");
+const resetPasswordController = require("../controllers/passwordResetController");
 const router = express.Router();
 
 router.get(

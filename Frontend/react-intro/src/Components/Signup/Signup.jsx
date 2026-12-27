@@ -12,6 +12,9 @@ function Signup() {
     password: "",
   });
 
+  const [message, setMessage] = useState("");
+  const [loading, setLoading] = useState(false);
+
   const handleChange = (e) => {
     setFormData({
       ...formData,
@@ -21,65 +24,170 @@ function Signup() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    console.log("formData", formData);
+    setMessage("");
+    setLoading(true);
+
     try {
       await axios.post(
         "http://localhost:3000/user/signup",
-        formData,
+        formData
       );
 
       alert("Signup successful!");
-
-      // redirect to login page after signup
       navigate("/login");
+
     } catch (err) {
       console.log(err);
-      alert("Signup failed");
+
+      setMessage(
+        err.response?.data?.message || "Signup failed. Please try again."
+      );
+    } finally {
+      setLoading(false);
     }
   };
 
   return (
-    <div className="signup-container">
-      <form className="signup-form" onSubmit={handleSubmit}>
-        <h2>Sign Up</h2>
+    <div className="signup-page">
 
-        <input
-          type="text"
-          name="name"
-          placeholder="Enter Name"
-          value={formData.name}
-          onChange={handleChange}
-          required
-        />
+      {/* Left Hero Section */}
+      <div className="signup-hero">
+        <div className="signup-hero-overlay">
 
-        <input
-          type="email"
-          name="email"
-          placeholder="Enter Email"
-          value={formData.email}
-          onChange={handleChange}
-          required
-        />
+          <div className="signup-brand">
+            <span className="signup-brand-icon">◈</span>
+            <span>
+              Expense<span>Tracker</span>
+            </span>
+          </div>
 
-        <input
-          type="password"
-          name="password"
-          placeholder="Enter Password"
-          value={formData.password}
-          onChange={handleChange}
-          required
-        />
+          <div className="signup-hero-content">
+            <h1>
+              Start Your
+              <br />
+              Financial <span>Journey.</span>
+            </h1>
 
-        <button type="submit">Submit</button>
+            <p>
+              Take charge of your money, understand your
+              spending habits and create a better financial future.
+            </p>
 
-        {/* 👇 login redirect link */}
-        <p className="login-text">
-          Already have an account?{" "}
-          <Link to="/login" className="login-link">
-            Login in to the account
-          </Link>
-        </p>
-      </form>
+            <div className="signup-features">
+              <div>
+                <span>📊</span>
+                <div>
+                  <h4>Track Every Expense</h4>
+                  <p>Know exactly where your money goes.</p>
+                </div>
+              </div>
+
+              <div>
+                <span>💰</span>
+                <div>
+                  <h4>Manage Your Budget</h4>
+                  <p>Stay within your financial limits.</p>
+                </div>
+              </div>
+
+              <div>
+                <span>🎯</span>
+                <div>
+                  <h4>Reach Your Goals</h4>
+                  <p>Build better saving habits.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="signup-footer">
+            Your Money. Your Goals. Your Future.
+          </div>
+
+        </div>
+      </div>
+
+      {/* Right Signup Section */}
+      <div className="signup-section">
+
+        <div className="signup-card">
+
+          <div className="signup-logo">◈</div>
+
+          <h2>Create Account</h2>
+
+          <p className="signup-subtitle">
+            Join us and start managing your finances smarter.
+          </p>
+
+          {message && (
+            <div className="signup-message">
+              {message}
+            </div>
+          )}
+
+          <form onSubmit={handleSubmit}>
+
+            <div className="signup-input-group">
+              <label>Full Name</label>
+              <input
+                type="text"
+                name="name"
+                placeholder="Enter your full name"
+                value={formData.name}
+                onChange={handleChange}
+                required
+              />
+            </div>
+
+            <div className="signup-input-group">
+              <label>Email Address</label>
+              <input
+                type="email"
+                name="email"
+                placeholder="Enter your email"
+                value={formData.email}
+                onChange={handleChange}
+                required
+              />
+            </div>
+
+            <div className="signup-input-group">
+              <label>Password</label>
+              <input
+                type="password"
+                name="password"
+                placeholder="Create a password"
+                value={formData.password}
+                onChange={handleChange}
+                required
+                minLength={6}
+              />
+            </div>
+
+            <button
+              type="submit"
+              className="signup-submit-btn"
+              disabled={loading}
+            >
+              {loading ? "Creating Account..." : "Create Account →"}
+            </button>
+
+          </form>
+
+          <div className="signup-login-text">
+            Already have an account?
+            <Link to="/login"> Login Now</Link>
+          </div>
+
+          <div className="signup-security">
+            🔒 Your financial journey starts securely.
+          </div>
+
+        </div>
+
+      </div>
+
     </div>
   );
 }
