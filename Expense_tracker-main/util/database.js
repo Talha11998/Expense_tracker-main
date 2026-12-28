@@ -6,7 +6,7 @@ const sequelize = new Sequelize(
   process.env.DB_PASSWORD,
   {
     host: process.env.RDS_ENDPOINT,
-    port: 4000,
+    port: Number(process.env.DB_PORT || 4000),
     dialect: 'mysql',
     dialectOptions: {
       ssl: {
