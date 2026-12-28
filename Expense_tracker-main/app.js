@@ -43,7 +43,7 @@ app.use(expenseReportRoutes);
 User.hasMany(Expense);
 Expense.belongsTo(User);
 
-sequelize.sync({ alter : true });
+sequelize.sync();
 
 app.listen(process.env.PORT || 3000, () => {
       console.log("Server is running successfully");
