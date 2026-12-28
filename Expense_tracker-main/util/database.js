@@ -1,4 +1,5 @@
 const Sequelize = require('sequelize');
+console.log("MYSQL2 PATH:", require.resolve("mysql2"));
 
 const sequelize = new Sequelize(
   process.env.DB_NAME,
