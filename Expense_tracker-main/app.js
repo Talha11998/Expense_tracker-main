@@ -33,11 +33,18 @@ const premiumFeatureRoutes = require("./routes/premiumFeatureRoutes");
 const passwordResetRoutes = require("./routes/passwordResetRoutes");
 const expenseReportRoutes = require("./routes/expenseReportRoutes");
 
-const accessLogStream = fs.createWriteStream(
-  path.join(__dirname, "access.log"),
-  { flags: "a" }
-);
-app.use(morgan("combined", { stream: accessLogStream }));
+if (process.env.VERCEL) {
+  // Vercel: write logs to console
+  app.use(morgan("combined"));
+} else {
+  // Local development: write logs to access.log
+  const accessLogStream = fs.createWriteStream(
+    path.join(__dirname, "access.log"),
+    { flags: "a" }
+  );
+
+  app.use(morgan("combined", { stream: accessLogStream }));
+}
 
 app.use(passwordResetRoutes);
 app.use(authRoutes);
