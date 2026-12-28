@@ -24,7 +24,7 @@ const Login = () => {
 
     try {
       const response = await axios.post(
-        "https://expense-tracker-main-ovow.vercel.app//user/login",
+        "https://expense-tracker-main-ovow.vercel.app/user/login",
         loginData,
       );
 
@@ -43,7 +43,7 @@ const Login = () => {
 
     try {
       const response = await axios.post(
-        "https://expense-tracker-main-ovow.vercel.app//password/forgotpassword",
+        "https://expense-tracker-main-ovow.vercel.app/password/forgotpassword",
         { email: forgotEmail },
       );
 

@@ -37,7 +37,7 @@ function Leaderboard() {
       setLoading(true);
 
       const res = await axios.get(
-        "https://expense-tracker-main-ovow.vercel.app//premium/showleaderboard",
+        "https://expense-tracker-main-ovow.vercel.app/premium/showleaderboard",
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -58,7 +58,7 @@ function Leaderboard() {
   const fetchMonthlydata = async () => {
     try {
       const res = await axios.get(
-        "https://expense-tracker-main-ovow.vercel.app//premium/fetchMonthlydata",
+        "https://expense-tracker-main-ovow.vercel.app/premium/fetchMonthlydata",
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -102,7 +102,7 @@ function Leaderboard() {
 
     try {
       await axios.post(
-        "https://expense-tracker-main-ovow.vercel.app//premium/addIncome",
+        "https://expense-tracker-main-ovow.vercel.app/premium/addIncome",
         {
           income: Number(income),
         },
@@ -129,11 +129,11 @@ function Leaderboard() {
       let url = "";
 
       if (type === "daily") {
-        url = "https://expense-tracker-main-ovow.vercel.app//reportdaily";
+        url = "https://expense-tracker-main-ovow.vercel.app/reportdaily";
       } else if (type === "monthly") {
-        url = "https://expense-tracker-main-ovow.vercel.app//reportmonthly";
+        url = "https://expense-tracker-main-ovow.vercel.app/reportmonthly";
       } else if (type === "yearly") {
-        url = "https://expense-tracker-main-ovow.vercel.app//reportyearly";
+        url = "https://expense-tracker-main-ovow.vercel.app/reportyearly";
       }
 
       const response = await axios.get(url, {

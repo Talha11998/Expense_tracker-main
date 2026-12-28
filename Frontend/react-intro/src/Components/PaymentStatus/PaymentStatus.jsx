@@ -13,7 +13,7 @@ function PaymentStatus() {
       try {
         const token = localStorage.getItem("token");
         const res = await axios.get(
-          `https://expense-tracker-main-ovow.vercel.app//payment-status/${orderId}`,
+          `https://expense-tracker-main-ovow.vercel.app/payment-status/${orderId}`,
           {
             headers: {
               authorization: `Bearer ${token}`,
