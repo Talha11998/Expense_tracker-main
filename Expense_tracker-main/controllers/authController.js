@@ -14,11 +14,8 @@ function isstringinvalid(string){
 }
 
 exports.signup=async (req,res)=>{
-    console.log(req.body);
     try{
     const { name, email, password } = req.body;
-    console.log("req.body",req.body);
-    console.log(name);
     if(isstringinvalid(name) || isstringinvalid(email) || isstringinvalid(password)){
         return res.status(400).json({err: "Bad parameters. Something is missing"})
     }
