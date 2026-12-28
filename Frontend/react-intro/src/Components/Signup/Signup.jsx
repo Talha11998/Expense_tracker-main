@@ -29,7 +29,7 @@ function Signup() {
 
     try {
       await axios.post(
-        "https://expense-tracker-main-ovow.vercel.app//user/signup",
+        "https://expense-tracker-main-ovow.vercel.app/user/signup",
         formData,
       );
 
