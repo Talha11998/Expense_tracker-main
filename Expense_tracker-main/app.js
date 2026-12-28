@@ -10,9 +10,6 @@ const sequelize = require("./util/database");
 const Expense = require("./models/expense");
 const User = require("./models/user");
 
-app.use(bodyParser.json());
-app.use(bodyParser.urlencoded({ extended: true }));
-
 app.use(cors({
     origin: [
         "http://localhost:5173",
@@ -22,6 +19,9 @@ app.use(cors({
     allowedHeaders: ["Content-Type", "Authorization"],
     credentials: true
 }));
+
+app.use(bodyParser.json());
+app.use(bodyParser.urlencoded({ extended: true }));
 
 
 
@@ -56,8 +56,12 @@ app.use(expenseReportRoutes);
 User.hasMany(Expense);
 Expense.belongsTo(User);
 
-sequelize.sync();
-
-app.listen(process.env.PORT || 3000, () => {
-      console.log("Server is running successfully");
-});
+sequelize.sync()
+    .then(() => {
+        app.listen(process.env.PORT || 3000, () => {
+            console.log("Server is running successfully");
+        });
+    })
+    .catch((err) => {
+        console.error("Database connection error:", err.message);
+    });
